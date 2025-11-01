@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA Portfolio | Sudharsan Lakshmanan</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Configure Tailwind with the elegant color scheme -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-bg': '#FFF7ED', // Light Peach/Orange Base
+                        'card-bg': '#FFFFFF', // White Card Background
+                        'accent-orange': '#F59E0B', // Soft Amber/Orange for highlights
+                        'accent-teal': '#0D9488',   // Professional Teal for key elements
+                        'dark-slate': '#1F2937', // Dark text color
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'], // Modern clean font
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom CSS for elegant headings and scroll effects */
+        body { scroll-behavior: smooth; }
+        .section-heading {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+        .section-heading::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            width: 80px;
+            height: 4px;
+            background-color: #0D9488; /* Accent Teal */
+            border-radius: 2px;
+        }
+        .skill-card {
+            transition: all 0.3s ease-in-out;
+        }
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(13, 148, 136, 0.2); /* Teal shadow on hover */
+        }
+        /* Custom animation for hero text */
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-in-up {
+            animation: slideInUp 0.6s ease-out both;
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        /* Smooth transitions for links/buttons */
+        .transition-ease { transition: all 0.3s ease; }
+        /* Metrics grid design for the summary report */
+        .metric-box {
+            @apply p-4 rounded-lg shadow-inner text-center font-semibold;
+        }
+
+    </style>
+</head>
+<body class="bg-primary-bg text-dark-slate font-sans antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-card-bg/95 backdrop-blur-sm shadow-lg">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-2xl font-extrabold text-accent-teal tracking-tight">
+                QA Portfolio
+            </div>
+            <div class="space-x-4 flex text-sm sm:text-base">
+                <a href="#about" class="text-gray-600 hover:text-accent-orange transition-ease font-medium">About</a>
+                <a href="#experience" class="text-gray-600 hover:text-accent-orange transition-ease font-medium">Experience</a>
+                <a href="#projects-professional" class="text-gray-600 hover:text-accent-orange transition-ease font-medium">Projects</a>
+                <a href="#skills" class="text-gray-600 hover:text-accent-orange transition-ease font-medium">Skills</a>
+                <a href="#defect-log" class="text-gray-600 hover:text-accent-orange transition-ease font-medium hidden md:inline-block">Defect Log</a>
+                <!-- New Navigation Link -->
+                <a href="#test-summary-report" class="text-gray-600 hover:text-accent-orange transition-ease font-medium hidden md:inline-block">Summary</a>
+                <a href="#contact" class="text-gray-600 hover:text-accent-orange transition-ease font-medium">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="py-24 md:py-32 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="p-8 md:p-16 rounded-2xl shadow-2xl bg-card-bg shadow-orange-100 border-t-8 border-accent-orange flex flex-col items-center justify-center">
+            <!-- Text Content (now full width and centered) -->
+            <div class="w-full text-center">
+                <!-- Kept name as the main h1 for SEO and page identity -->
+                <h1 class="text-4xl md:text-6xl font-extrabold text-dark-slate mb-3 tracking-tight animate-slide-in-up">
+                    Sudharsan Lakshmanan
+                </h1>
+                <!-- Subtitle with job title and skills -->
+                <p class="text-xl md:text-3xl font-medium text-accent-teal mb-6 animate-slide-in-up delay-100">
+                    Automation Test Engineer | Python, Pytest, Selenium & API Testing, Appium, Accessibility testing | JMeter
+                </p>
+                <p class="text-lg text-gray-700 max-w-4xl mx-auto md:mx-auto animate-slide-in-up delay-200">
+                    Specializing in *Python, Pytest, Selenium, and API Testing*. My mission is to ensure **flawless execution** and delivery of robust, high-quality software solutions through end-to-end automation and deep functional analysis.
+                </p>
+                <!-- Resume Link -->
+                <a href="https://drive.google.com/file/d/177cylBInAYgWloL5bUC8HF60Q7uhJnQW/view?usp=drive_link" target="_blank" class="mt-8 inline-block px-8 py-3 bg-accent-teal text-white font-bold rounded-full shadow-lg hover:bg-teal-700 transition-ease transform hover:scale-105 animate-slide-in-up delay-300">
+                    View Resume & Connect
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- About Me Section - Content re-confirmed -->
+        <section id="about" class="py-16 bg-card-bg rounded-2xl shadow-xl mb-12 p-8 md:p-12">
+            <h2 class="text-3xl font-bold mb-10 text-dark-slate text-center section-heading">About Me</h2>
+            <p class="text-lg text-gray-700 leading-relaxed text-center max-w-3xl mx-auto">
+                Highly skilled Software Test Engineer with hands-on experience in both manual and automation testing. Proficient in utilizing **Selenium** for web application testing and **Appium** for mobile platforms. Possesses a strong command of testing methodologies, test planning, test case design, and defect management. Adept at collaborating with cross-functional teams to ensure the delivery of robust, high-quality software solutions.
+            </p>
+        </section>
+
+        <!-- Professional Experience Section -->
+        <section id="experience" class="py-16 bg-card-bg rounded-2xl shadow-xl mb-12 p-8 md:p-12">
+            <h2 class="text-3xl font-bold mb-10 text-dark-slate text-center section-heading">Professional Experience</h2>
+            
+            <div class="space-y-8 max-w-4xl mx-auto">
+                <!-- Single Experience Card -->
+                <div class="bg-white rounded-xl shadow-2xl overflow-hidden skill-card">
+                    <!-- Header Band -->
+                    <div class="bg-accent-teal p-6 text-white flex flex-col sm:flex-row justify-between items-start sm:items-center">
+                        <div>
+                            <h3 class="text-2xl font-bold">Quality Analyst</h3>
+                            <p class="text-sm opacity-90">Veradis Technologies LLC Pvt., Coimbatore</p>
+                        </div>
+                        <div class="sm:text-right mt-2 sm:mt-0">
+                            <p class="text-sm font-light italic">Mar 2022 - Feb 2023</p>
+                            <p class="text-xs font-light opacity-80">1 yr</p>
+                        </div>
+                    </div>
+                    <!-- Details Content -->
+                    <div class="p-6 md:p-8">
+                        <ul class="space-y-4 text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fas fa-chart-line text-accent-orange mt-1 mr-3 text-lg w-6 flex-shrink-0"></i>
+                                <span>Designed, executed, and maintained test cases, improving test coverage and reducing post-release defects by **30%**.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-sliders-h text-accent-orange mt-1 mr-3 text-lg w-6 flex-shrink-0"></i>
+                                <span>Performed functional, regression, and smoke testing using manual and automated techniques.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fab fa-python text-accent-orange mt-1 mr-3 text-lg w-6 flex-shrink-0"></i>
+                                <span>Developed **Selenium-based automation scripts** integrated with **Jenkins** for CI testing.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-network-wired text-accent-orange mt-1 mr-3 text-lg w-6 flex-shrink-0"></i>
+                                <span>Conducted **API testing** using Postman, ensuring accurate request/response and data integrity.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-bug text-accent-orange mt-1 mr-3 text-lg w-6 flex-shrink-0"></i>
+                                <span>Managed defect lifecycle via **Jira**, ensuring timely resolution and communication with developers.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-users-cog text-accent-orange mt-1 mr-3 text-lg w-6 flex-shrink-0"></i>
+                                <span>Participated in Agile sprint reviews and retrospectives, ensuring high-quality software delivery.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Project Experience Section -->
+        <section id="projects-professional" class="py-16 bg-card-bg rounded-2xl shadow-xl mb-12 p-8 md:p-12">
+            <h2 class="text-3xl font-bold mb-10 text-dark-slate text-center section-heading">Key Project Experience</h2>
+            <div class="border-l-4 border-accent-orange pl-6 space-y-8">
+                <div class="relative pb-8">
+                    <div class="absolute w-4 h-4 rounded-full bg-accent-orange -left-2 top-1 shadow-md"></div>
+                    <h3 class="text-2xl font-bold text-accent-orange">QA Engineer – ZenX Exchange (Crypto Trading Platform)</h3>
+                    <p class="text-lg font-semibold text-dark-slate">Jan 2024 – Dec 2024 | Role: Manual & Automation QA Tester</p>
+                    <p class="text-sm text-gray-500 mb-4">Domain: Crypto Exchange | Blockchain</p>
+                    <p class="text-gray-700 italic mb-4">Summary: ZenX Exchange is a secure, web-based cryptocurrency trading platform that supports fiat-to-crypto conversions, trading operations, and blockchain-based transactions. I was responsible for validating the platform’s functionality, performance, and reliability through comprehensive manual and automated testing processes.</p>
+
+                    <h4 class="text-xl font-semibold mt-4 text-accent-teal">Key Responsibilities & Achievements:</h4>
+                    <ul class="list-disc pl-5 text-gray-700 space-y-2">
+                        <li>Designed and executed detailed test cases in **TestRail** for trading, wallet, and KYC/AML workflows.</li>
+                        <li>Performed functional, regression, API, and **blockchain transaction validation** testing.</li>
+                        <li>Developed and maintained automation scripts using **Selenium with Python (Pytest)** following the Page Object Model (POM) framework.</li>
+                        <li>Integrated automation workflows into **GitHub CI/CD pipelines** and executed performance testing using **JMeter**.</li>
+                        <li>Executed over 500 test cases, achieving **95% feature coverage** across major modules.</li>
+                        <li>Automated 50+ regression scenarios, reducing manual testing effort by **40%**.</li>
+                    </ul>
+                    
+                    <h4 class="text-xl font-semibold mt-6 text-dark-slate">Tools & Technologies:</h4>
+                    <div class="flex flex-wrap gap-2 mt-2">
+                        <span class="inline-flex items-center px-3 py-1 text-sm font-medium rounded-full bg-accent-teal/10 text-accent-teal"><i class="fab fa-python mr-2"></i>Python</span>
+                        <span class="inline-flex items-center px-3 py-1 text-sm font-medium rounded-full bg-accent-teal/10 text-accent-teal"><i class="fas fa-microchip mr-2"></i>Pytest</span>
+                        <span class="inline-flex items-center px-3 py-1 text-sm font-medium rounded-full bg-accent-teal/10 text-accent-teal"><i class="fab fa-selenium mr-2"></i>Selenium</span>
+                        <span class="inline-flex items-center px-3 py-1 text-sm font-medium rounded-full bg-accent-teal/10 text-accent-teal"><i class="fas fa-fire mr-2"></i>JMeter</span>
+                        <span class="inline-flex items-center px-3 py-1 text-sm font-medium rounded-full bg-accent-teal/10 text-accent-teal"><i class="fas fa-terminal mr-2"></i>Postman</span>
+                        <span class="inline-flex items-center px-3 py-1 text-sm font-medium rounded-full bg-accent-teal/10 text-accent-teal"><i class="fab fa-jira mr-2"></i>Jira</span>
+                        <span class="inline-flex items-center px-3 py-1 text-sm font-medium rounded-full bg-accent-teal/10 text-accent-teal"><i class="fas fa-clipboard-list mr-2"></i>TestRail</span>
+                        <span class="inline-flex items-center px-3 py-1 text-sm font-medium rounded-full bg-accent-teal/10 text-accent-teal"><i class="fab fa-github mr-2"></i>GitHub</span>
+                        <span class="inline-flex items-center px-3 py-1 text-sm font-medium rounded-full bg-accent-teal/10 text-accent-teal"><i class="fas fa-database mr-2"></i>SQL</span>
+                        <span class="inline-flex items-center px-3 py-1 text-sm font-medium rounded-full bg-accent-teal/10 text-accent-teal"><i class="fab fa-angular mr-2"></i>AngularJS</span>
+                        <span class="inline-flex items-center px-3 py-1 text-sm font-medium rounded-full bg-accent-teal/10 text-accent-teal"><i class="fab fa-node-js mr-2"></i>Node.js</span>
+                        <span class="inline-flex items-center px-3 py-1 text-sm font-medium rounded-full bg-accent-teal/10 text-accent-teal"><i class="fas fa-coins mr-2"></i>Solidity</span>
+                    </div>
+
+                    <a href="https://zenx.coinpapa.org/" target="_blank" class="mt-4 inline-flex items-center text-accent-orange hover:text-teal-700 transition-ease font-bold">
+                        View Project Site <i class="fas fa-external-link-alt ml-2 text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-16 bg-card-bg rounded-2xl shadow-xl mb-12 p-8 md:p-12">
+            <h2 class="text-3xl font-bold mb-10 text-dark-slate text-center section-heading">Skills</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Data from user content -->
+                <div class="skill-card p-4 rounded-lg bg-accent-teal text-white font-medium text-center shadow-md flex items-center justify-center"><i class="fab fa-python text-xl mr-2"></i>Python</div>
+                <div class="skill-card p-4 rounded-lg bg-accent-teal text-white font-medium text-center shadow-md flex items-center justify-center"><i class="fas fa-microchip text-xl mr-2"></i>Pytest</div>
+                <div class="skill-card p-4 rounded-lg bg-accent-teal text-white font-medium text-center shadow-md flex items-center justify-center"><i class="fab fa-selenium text-xl mr-2"></i>Selenium</div>
+                <div class="skill-card p-4 rounded-lg bg-accent-teal text-white font-medium text-center shadow-md flex items-center justify-center"><i class="fas fa-network-wired text-xl mr-2"></i>API Testing</div>
+                <div class="skill-card p-4 rounded-lg bg-accent-teal text-white font-medium text-center shadow-md flex items-center justify-center"><i class="fas fa-mobile-alt text-xl mr-2"></i>Appium</div>
+                <div class="skill-card p-4 rounded-lg bg-accent-teal text-white font-medium text-center shadow-md flex items-center justify-center"><i class="fas fa-universal-access text-xl mr-2"></i>Accessibility Testing</div>
+                <div class="skill-card p-4 rounded-lg bg-accent-teal text-white font-medium text-center shadow-md flex items-center justify-center"><i class="fas fa-fire text-xl mr-2"></i>JMeter</div>
+                <div class="skill-card p-4 rounded-lg bg-accent-teal text-white font-medium text-center shadow-md flex items-center justify-center"><i class="fas fa-terminal text-xl mr-2"></i>Postman</div>
+                <div class="skill-card p-4 rounded-lg bg-accent-teal text-white font-medium text-center shadow-md flex items-center justify-center"><i class="fab fa-jira text-xl mr-2"></i>Jira</div>
+                <div class="skill-card p-4 rounded-lg bg-accent-teal text-white font-medium text-center shadow-md flex items-center justify-center"><i class="fas fa-clipboard-list text-xl mr-2"></i>TestRail</div>
+                <div class="skill-card p-4 rounded-lg bg-accent-teal text-white font-medium text-center shadow-md flex items-center justify-center"><i class="fab fa-github text-xl mr-2"></i>GitHub</div>
+            </div>
+        </section>
+
+        <!-- QA - Defect Log & Analysis -->
+        <section id="defect-log" class="py-16 bg-card-bg rounded-2xl shadow-xl mb-12 p-8 md:p-12">
+            <h2 class="text-3xl font-bold mb-10 text-dark-slate text-center section-heading">QA - Defect Log & Analysis</h2>
+            <p class="text-lg text-gray-600 mb-6 text-center max-w-3xl mx-auto">
+                Demonstrating proficiency in defect reporting, prioritization, and lifecycle management across various testing phases.
+            </p>
+
+            <!-- Responsive Table Container -->
+            <div class="overflow-x-auto rounded-xl shadow-lg border border-gray-100">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-accent-teal text-white">
+                        <tr>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium uppercase tracking-wider">Bug ID</th>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium uppercase tracking-wider">Module</th>
+                            <th scope="col" class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wider">Description</th>
+                            <th scope="col" class="px-3 py-3 text-center text-xs font-medium uppercase tracking-wider">Severity</th>
+                            <th scope="col" class="px-3 py-3 text-center text-xs font-medium uppercase tracking-wider">Status</th>
+                            <th scope="col" class="px-3 py-3 text-left text-xs font-medium uppercase tracking-wider">Reported In</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-100">
+                        
+                        <!-- Helper function for readability (not executed, just for visualization) -->
+                        <script>
+                            /* Functions were here in the previous file, removed them as they are not needed for static display */
+                        </script>
+                        
+                        <!-- Bug 1: Wallet balance not updating (Critical, Fixed) -->
+                        <tr>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm font-semibold text-dark-slate">BUG_001</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-600">Wallet</td>
+                            <td class="px-4 py-3 text-sm text-gray-800">Wallet balance not updating after trade execution</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">Critical</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Fixed</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-600">Staging</td>
+                        </tr>
+
+                        <!-- Bug 2: Order history not showing (Major, Resolved) -->
+                        <tr>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm font-semibold text-dark-slate">BUG_002</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-600">Trading</td>
+                            <td class="px-4 py-3 text-sm text-gray-800">Order history not showing recent completed trades</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">Major</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Resolved</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-600">QA</td>
+                        </tr>
+                        
+                        <!-- Bug 3: Login redirection (High, Fixed) -->
+                        <tr>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm font-semibold text-dark-slate">BUG_003</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-600">Login</td>
+                            <td class="px-4 py-3 text-sm text-gray-800">User redirected to blank page after login</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">High</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Fixed</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-600">QA</td>
+                        </tr>
+                        
+                        <!-- Bug 4: API timestamps (Medium, In Progress) -->
+                        <tr>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm font-semibold text-dark-slate">BUG_004</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-600">API</td>
+                            <td class="px-4 py-3 text-sm text-gray-800">Transaction history API returning incorrect timestamps</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-100 text-accent-teal">Medium</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">In Progress</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-600">Dev</td>
+                        </tr>
+
+                        <!-- Bug 5: KYC upload size (Medium, Fixed) -->
+                        <tr>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm font-semibold text-dark-slate">BUG_005</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-600">KYC</td>
+                            <td class="px-4 py-3 text-sm text-gray-800">Upload fails for image files >5MB</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-100 text-accent-teal">Medium</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Fixed</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-600">Staging</td>
+                        </tr>
+
+                        <!-- Bug 6: Withdrawal 2FA (Critical, Fixed) -->
+                        <tr>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm font-semibold text-dark-slate">BUG_006</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-600">Withdrawal</td>
+                            <td class="px-4 py-3 text-sm text-gray-800">System allows withdrawal without 2FA enabled</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">Critical</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Fixed</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-600">QA</td>
+                        </tr>
+                        
+                        <!-- Bug 7: UI Text overlap (Low, Open) -->
+                        <tr>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm font-semibold text-dark-slate">BUG_007</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-600">UI</td>
+                            <td class="px-4 py-3 text-sm text-gray-800">Text overlap in order summary page on mobile view</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-100 text-accent-teal">Low</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">Open</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-600">UI Test</td>
+                        </tr>
+                        
+                        <!-- Bug 8: Performance Slow response (High, Resolved) -->
+                        <tr>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm font-semibold text-dark-slate">BUG_008</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-600">Performance</td>
+                            <td class="px-4 py-3 text-sm text-gray-800">Slow response during concurrent trade execution (100+ users)</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">High</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Resolved</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-600">Load Test</td>
+                        </tr>
+                        
+                        <!-- Bug 9: Blockchain Sync (Major, Fixed) -->
+                        <tr>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm font-semibold text-dark-slate">BUG_009</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-600">Blockchain Sync</td>
+                            <td class="px-4 py-3 text-sm text-gray-800">Delay in transaction confirmation between UI & blockchain</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">Major</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Fixed</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-600">Staging</td>
+                        </tr>
+                        
+                        <!-- Bug 10: Regression KYC button (High, Fixed) -->
+                        <tr>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm font-semibold text-dark-slate">BUG_010</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-600">Regression</td>
+                            <td class="px-4 py-3 text-sm text-gray-800">KYC verification button missing after deployment</td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">High</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-center">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Fixed</span>
+                            </td>
+                            <td class="px-3 py-3 whitespace-nowrap text-sm text-gray-600">Regression Test</td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- NEW SECTION: Test Summary Report -->
+        <section id="test-summary-report" class="py-16 bg-card-bg rounded-2xl shadow-xl mb-12 p-8 md:p-12">
+            <h2 class="text-3xl font-bold mb-10 text-dark-slate text-center section-heading">Test Summary Report</h2>
+            <p class="text-lg text-gray-600 mb-8 text-center max-w-4xl mx-auto">
+                Comprehensive overview and sign-off for the ZenX Exchange project, detailing coverage, defect metrics, and release readiness.
+            </p>
+
+            <div class="max-w-6xl mx-auto rounded-xl shadow-2xl overflow-hidden border border-gray-100">
+                <div class="grid lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+                    
+                    <!-- Column 1: Project Details -->
+                    <div class="p-6 lg:col-span-1">
+                        <h3 class="text-xl font-bold text-accent-teal mb-4 flex items-center"><i class="fas fa-file-alt mr-2"></i> Report Details</h3>
+                        <dl class="space-y-3 text-sm">
+                            <div>
+                                <dt class="font-semibold text-dark-slate">Project Name:</dt>
+                                <dd class="text-gray-700">ZenX Exchange (Crypto Trading Platform)</dd>
+                            </div>
+                            <div>
+                                <dt class="font-semibold text-dark-slate">Tested By:</dt>
+                                <dd class="text-gray-700">Sudharsan Lakshmanan – QA Engineer</dd>
+                            </div>
+                            <div>
+                                <dt class="font-semibold text-dark-slate">Testing Duration:</dt>
+                                <dd class="text-gray-700">Jan 2024 – Dec 2024</dd>
+                            </div>
+                            <div>
+                                <dt class="font-semibold text-dark-slate">Test Environment:</dt>
+                                <dd class="text-gray-700">Web (AngularJS Frontend, Node.js Backend), Staging & Production</dd>
+                            </div>
+                            <div>
+                                <dt class="font-semibold text-dark-slate">Test Types Covered:</dt>
+                                <dd class="text-gray-700 font-medium">Functional, Regression, API, Integration, Performance, Blockchain Validation</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <!-- Column 2: Test Execution Metrics -->
+                    <div class="p-6 lg:col-span-1 border-t lg:border-t-0 border-gray-200">
+                        <h3 class="text-xl font-bold text-accent-teal mb-4 flex items-center"><i class="fas fa-chart-bar mr-2"></i> Execution Metrics</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="metric-box bg-teal-50 border-accent-teal border-l-4">
+                                <p class="text-xs text-gray-500 uppercase">Total Cases</p>
+                                <p class="text-2xl text-dark-slate mt-1">520</p>
+                            </div>
+                            <div class="metric-box bg-teal-50 border-accent-teal border-l-4">
+                                <p class="text-xs text-gray-500 uppercase">Executed</p>
+                                <p class="text-2xl text-dark-slate mt-1">520</p>
+                            </div>
+                            <div class="metric-box bg-green-50 border-green-600 border-l-4">
+                                <p class="text-xs text-gray-500 uppercase">Passed</p>
+                                <p class="text-2xl text-green-700 mt-1">498</p>
+                            </div>
+                            <div class="metric-box bg-red-50 border-red-600 border-l-4">
+                                <p class="text-xs text-gray-500 uppercase">Failed</p>
+                                <p class="text-2xl text-red-700 mt-1">22</p>
+                            </div>
+                            <div class="metric-box bg-yellow-50 border-accent-orange border-l-4 col-span-2">
+                                <p class="text-xs text-gray-500 uppercase">Test Coverage</p>
+                                <p class="text-2xl text-accent-orange mt-1">95%</p>
+                                <p class="text-xs font-normal text-gray-600">Functional & API Modules</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 3: Defect Analysis & Sign-off -->
+                    <div class="p-6 lg:col-span-1 bg-gray-50 border-t lg:border-t-0 border-gray-200">
+                        <h3 class="text-xl font-bold text-accent-teal mb-4 flex items-center"><i class="fas fa-bug mr-2"></i> Defect Analysis</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between border-b pb-2">
+                                <span class="font-semibold text-dark-slate">Defects Logged:</span>
+                                <span class="text-gray-700 font-medium">35</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-semibold text-dark-slate">Critical / Major Defects:</span>
+                                <span class="text-red-700 font-bold">5 / 12</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-semibold text-dark-slate">Defect Density:</span>
+                                <span class="text-accent-orange font-bold">6.7%</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 p-4 rounded-lg bg-green-100 border-2 border-green-600 text-center">
+                            <h4 class="text-xl font-extrabold text-green-800 mb-1 flex items-center justify-center">
+                                <i class="fas fa-check-circle mr-2 text-2xl"></i> Release Readiness:
+                            </h4>
+                            <p class="font-bold text-green-700">✅ PASSED QA SIGN-OFF</p>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <h4 class="font-semibold text-dark-slate mb-2">Remarks:</h4>
+                            <p class="text-sm text-gray-600 italic">
+                                All critical and major defects resolved before release. System achieved stable performance under load and accurate blockchain synchronization.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Education & Certifications Section -->
+        <section id="education" class="py-16 bg-card-bg rounded-2xl shadow-xl mb-12 p-8 md:p-12">
+            <div class="grid md:grid-cols-2 gap-10">
+                <!-- Education -->
+                <div>
+                    <h2 class="text-3xl font-bold mb-10 text-dark-slate text-center section-heading">Education</h2>
+                    <div class="border-l-4 border-gray-300 pl-6 space-y-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-dark-slate"><i class="fas fa-graduation-cap text-accent-teal mr-2"></i>Bachelor's of Information Technology</h3>
+                            <p class="font-semibold text-gray-700">NPR Arts and Science College, Madurai Kamaraj University</p>
+                            <p class="text-sm text-gray-500">Graduated: 2021</p>
+                            <p class="text-sm text-gray-600 mt-2">Relevant Coursework: Software Engineering, Database Management, Web Technologies, Quality Assurance Principles.</p>
+                        </div>
+                        <div class="pt-4">
+                            <h4 class="font-semibold text-accent-orange">Activities and Societies</h4>
+                            <ul class="list-disc pl-5 text-sm text-gray-600 mt-1 space-y-1">
+                                <li>Dance Club — performing, teaching, choreographing, organizing dance events</li>
+                                <li>Cultural Events Committee — coordinating university festivals, cultural nights, theme events</li>
+                            </ul>
+                            <a href="https://www.linkedin.com/in/lakshmanan-s-177ba8389/overlay/1760170054591/single-media-viewer/?profileId=ACoAAF_ANOsBu82nR9JYOInG1eQggtDV2bEjc2E" target="_blank" class="mt-2 inline-flex items-center text-accent-orange hover:text-teal-700 transition-ease text-sm font-bold">
+                                View Slide <i class="fas fa-external-link-alt ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Certifications -->
+                <div id="certifications">
+                    <h2 class="text-3xl font-bold mb-10 text-dark-slate text-center section-heading">Licenses & Certifications</h2>
+                    <div class="border-l-4 border-gray-300 pl-6">
+                        <div class="bg-primary-bg p-6 rounded-lg shadow-inner border-t-2 border-accent-orange">
+                            <h3 class="text-xl font-bold text-dark-slate">Selenium Projects With Python</h3>
+                            <p class="text-gray-600 mt-1">Great Learning - Issued Feb 2025</p>
+                            <a href="https://www.mygreatlearning.com/certificate/DHPOWGQM" target="_blank" class="mt-3 inline-flex items-center px-4 py-2 bg-accent-orange text-white text-sm font-semibold rounded-full hover:bg-orange-600 transition-ease">
+                                View Certificate <i class="fas fa-certificate ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 bg-card-bg rounded-2xl shadow-xl mb-12 p-8 md:p-12">
+            <h2 class="text-3xl font-bold mb-10 text-dark-slate text-center section-heading">Get In Touch</h2>
+            <p class="text-lg text-gray-600 mb-10 text-center max-w-3xl mx-auto">
+                I am actively seeking opportunities and collaborations where I can apply my expertise in Python-based automation and QA strategy.
+            </p>
+            
+            <div class="max-w-2xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                
+                <!-- Email Link Card -->
+                <a href="mailto:sudhawell2023@gmail.com" class="group block p-6 rounded-xl bg-gray-50 hover:bg-accent-teal transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    <i class="fas fa-envelope text-4xl text-accent-teal group-hover:text-white transition-colors duration-300 mb-3"></i>
+                    <p class="text-sm text-dark-slate font-semibold group-hover:text-white">Email Me</p>
+                    <p class="text-xs text-gray-500 group-hover:text-teal-200 break-all mt-1">sudhawell2023@gmail.com</p>
+                </a>
+                
+                <!-- LinkedIn Link Card -->
+                <a href="https://www.linkedin.com/in/lakshmanan-s-177ba8389/" target="_blank" class="group block p-6 rounded-xl bg-gray-50 hover:bg-accent-teal transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    <i class="fab fa-linkedin text-4xl text-accent-teal group-hover:text-white transition-colors duration-300 mb-3"></i>
+                    <p class="text-sm text-dark-slate font-semibold group-hover:text-white">Connect on LinkedIn</p>
+                    <p class="text-xs text-gray-500 group-hover:text-teal-200 break-all mt-1">lakshmanan-s-177ba8389</p>
+                </a>
+
+                <!-- GitHub Link Card -->
+                <a href="https://github.com/Sudharsan-creator" target="_blank" class="group block p-6 rounded-xl bg-gray-50 hover:bg-accent-teal transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    <i class="fab fa-github text-4xl text-accent-teal group-hover:text-white transition-colors duration-300 mb-3"></i>
+                    <p class="text-sm text-dark-slate font-semibold group-hover:text-white">See My Code</p>
+                    <p class="text-xs text-gray-500 group-hover:text-teal-200 break-all mt-1">Sudharsan-creator</p>
+                </a>
+            </div>
+            
+        </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-slate text-gray-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-sm">
+            &copy; 2025 Sudharsan Lakshmanan. Designed for Quality and Performance.
+        </div>
+    </footer>
+
+</body>
+</html>
